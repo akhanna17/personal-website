@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Everything Aryan Khanna worked on from freshman year to senior year, drawn as a small city.">
+  <title>My city | Aryan Khanna</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="city">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- site.js draws the skyline between the sky and the clouds. -->
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html#top" aria-label="Aryan Khanna, home">AK</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#school">School</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cta" href="city.html" aria-current="page">My city</a>
+    </nav>
+  </header>
+
+  <main id="content">
+
+    <header id="top" class="page-head">
+      <h1>Four years, one city</h1>
+      <p>Each block is a school year, and each building is something I worked on. Pick a building to read about it.</p>
+    </header>
+
+    <section class="glass map-panel" aria-label="City map">
+      <div class="pills" id="years" role="group" aria-label="Choose a school year"></div>
+      <div class="map-box">
+        <svg id="map" class="map" viewBox="0 0 1000 612" role="img" aria-label="A drawing of a small city with one block for each school year. The table below lists everything in it."></svg>
+        <p id="map-name" class="map-name" aria-hidden="true"></p>
+      </div>
+      <dl class="how">
+        <div><dt>Taller is bigger.</dt><dd>My largest projects are the tallest buildings. Short ones are smaller class labs.</dd></div>
+        <div><dt>The city grows.</dt><dd>The road runs from freshman year at the front to senior year at the back.</dd></div>
+        <div><dt>The sky moves.</dt><dd>Freshman year is morning. Senior year is sunset. Pick a year to see it change.</dd></div>
+      </dl>
+    </section>
+
+    <section id="list" class="glass">
+      <h2 id="list-title"></h2>
+      <table>
+        <thead><tr><th scope="col">Project</th><th scope="col">Year</th><th scope="col">Topic</th><th scope="col">Tools</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer class="footer">&copy; <span id="year"></span> Aryan Khanna</footer>
+
+  <script src="projects.js"></script>
+  <script src="site.js"></script>
+  <script src="city.js"></script>
+</body>
+</html>

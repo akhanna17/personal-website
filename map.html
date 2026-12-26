@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Everything Aryan Khanna worked on from freshman year to senior year, drawn as a subway map.">
+  <title>My map | Aryan Khanna</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="map-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- site.js draws the train lines between the sky and the clouds. -->
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html#top" aria-label="Aryan Khanna, home">AK</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#school">School</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cta" href="map.html" aria-current="page">My map</a>
+    </nav>
+  </header>
+
+  <main id="content">
+
+    <header id="top" class="page-head">
+      <h1>Four years, one ride</h1>
+      <p>Each colored line is a school year. Each stop is something I worked on, and the big stops are the biggest projects. Pick a stop to read about it.</p>
+    </header>
+
+    <section class="glass map-panel" aria-label="Subway map of my projects">
+      <div class="pills" id="years" role="group" aria-label="Choose a school year"></div>
+      <div class="map-frame"><div id="map" class="map"></div></div>
+    </section>
+
+    <dialog id="stop" class="stop-sign" aria-labelledby="stop-title">
+      <div class="stop-band"><span id="stop-line" class="bullet"></span><span id="stop-when"></span>
+        <button type="button" id="stop-close" class="close" aria-label="Close">&times;</button></div>
+      <div id="stop-body" class="stop-body"></div>
+      <div class="stop-nav">
+        <button type="button" id="stop-back" class="button">Back</button>
+        <button type="button" id="stop-next" class="button yellow">Next stop</button>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="footer">&copy; <span id="year"></span> Aryan Khanna</footer>
+
+  <script src="projects.js"></script>
+  <script src="site.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

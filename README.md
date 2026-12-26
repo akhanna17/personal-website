@@ -6,8 +6,11 @@ My personal website, built with plain HTML, CSS, and JavaScript. There are no fr
 
 | File | What it does |
 | --- | --- |
-| `index.html` | Page content: intro, skills, about, and contact. |
-| `projects.js` | The project list. Each field is explained at the top of the file. |
-| `style.css` | Colors and layout. Change `--accent` to recolor the whole site. |
+| `projects.js` | What I worked on each school year. This is the file to edit to add a project. |
+| `index.html` | Home page text: name, about, school and contact. |
+| `map.html` | The subway map page. |
+| `style.css` | Colors and layout. The main colors are at the top. |
+| `site.js`, `home.js`, `map.js` | Draw the train lines, the project cards and the subway map from `projects.js`. |
+| `assets/` | The cloud picture and two fonts, Bricolage Grotesque and Instrument Sans (SIL Open Font License). |
 
 To view the site locally, open `index.html` in a browser.

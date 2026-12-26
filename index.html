@@ -7,151 +7,95 @@
   <title>Aryan Khanna | Security</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <div class="layout">
+  <!-- site.js draws the train lines between the sky and the clouds. -->
+  <div class="sky" aria-hidden="true"></div>
 
-    <aside class="sidebar">
-      <div class="identity">
-        <a class="name" href="#top">Aryan Khanna</a>
-        <p class="role">Cybersecurity student at Purdue University</p>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Aryan Khanna, home">AK</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#school">School</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="map.html">My map</a>
+    </nav>
+  </header>
+
+  <main id="content">
+
+    <section id="top" class="hero">
+      <h1>Aryan Khanna</h1>
+      <p>Cybersecurity student at Purdue University. Looking for internships and entry-level roles.</p>
+      <div class="actions">
+        <a class="button yellow" href="map.html">Ride my map</a>
+        <a class="button" href="https://github.com/akhanna17">GitHub</a>
+        <a class="button" href="mailto:aryan17344@gmail.com">Email</a>
       </div>
+    </section>
 
-      <nav aria-label="Main">
-        <ul class="nav-list">
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="sidebar-links">
-        <a href="https://github.com/akhanna17">GitHub</a>
-      </div>
-    </aside>
-
-    <main id="content" class="content">
-
-      <section id="top" class="intro">
-        <p class="status"><span class="dot" aria-hidden="true"></span>Looking for internships and entry-level roles</p>
-        <h1>I build tools that find security problems early, then explain them clearly.</h1>
-        <p class="lead">
-          I'm studying cybersecurity at Purdue University and exploring different areas of the field.
-          Below is what I've been building.
-        </p>
-      </section>
-
-      <section id="projects" class="block">
-        <header class="block-header">
-          <h2>Projects</h2>
-          <div class="filters" role="group" aria-label="Filter projects">
-            <button class="filter active" data-filter="all">All</button>
-          </div>
-        </header>
-        <div id="project-list" class="project-list" aria-live="polite"></div>
-      </section>
-
-      <section id="skills" class="block">
-        <h2>Skills</h2>
-        <dl class="skill-list">
+    <section id="about" class="glass">
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <p class="lead">I build networks, test them for weak spots, and then fix what I find.</p>
+          <p>
+            I'm a cybersecurity student at Purdue University. I'm still working out which area of security I want to
+            focus on. So far I have locked down networks, tested practice systems, and made my own tools like Argus, a
+            security dashboard for Mac.
+          </p>
+        </div>
+        <dl class="skills">
           <dt>Languages</dt>
-          <dd>Python, JavaScript, Bash, HTML, CSS</dd>
+          <dd>Python, Bash, SQL, C, Java, JavaScript, HTML, CSS</dd>
           <dt>Security</dt>
-          <dd>Network device discovery, open port checks, CVE monitoring</dd>
+          <dd>Security testing, digital forensics, Linux hardening, email and web protection, cloud security</dd>
           <dt>Tools</dt>
-          <dd>Git, GitHub, Flask, Ollama</dd>
+          <dd>Nmap, Kali Linux, Metasploit, pfSense, Active Directory, VMware, AWS, Azure, Docker, Git</dd>
         </dl>
-      </section>
+      </div>
+    </section>
 
-      <section id="about" class="block">
-        <h2>About</h2>
-        <p>
-          I'm a cybersecurity student at Purdue University. I'm still working out which area of security I want to
-          focus on, and I'm using projects like Argus, my personal security dashboard, to explore.
-        </p>
-      </section>
+    <section id="projects" class="glass">
+      <h2>Projects</h2>
+      <p>My strongest work. The practice companies and targets were set up for class.</p>
+      <div id="featured" class="featured"></div>
 
-      <section id="contact" class="block">
+      <div class="more-head">
+        <h3>More projects</h3>
+        <div class="pills" id="topics" role="group" aria-label="Choose a topic"></div>
+      </div>
+      <div id="more" class="more" aria-live="polite"></div>
+      <a class="button all" id="all-link" href="map.html">See the full list</a>
+    </section>
+
+    <section id="school" class="glass">
+      <h2>School</h2>
+      <p>Purdue University, cybersecurity. Pick a year to ride its line.</p>
+      <ol class="school">
+        <li><a href="map.html#freshman"><b>Freshman</b>First programs, first databases and a first web server.</a></li>
+        <li><a href="map.html#sophomore"><b>Sophomore</b>C, Java and SQL, and a company moved onto virtual machines.</a></li>
+        <li><a href="map.html#junior"><b>Junior</b>Attacking, defending and investigating practice systems.</a></li>
+        <li><a href="map.html#senior"><b>Senior, first semester</b>A full secure network, cloud security and AI security.</a></li>
+      </ol>
+    </section>
+
+    <section id="contact" class="glass contact">
+      <div>
         <h2>Contact</h2>
         <p>The fastest way to reach me is email.</p>
-        <p><a class="email" href="mailto:aryan17344@gmail.com">aryan17344@gmail.com</a></p>
-      </section>
+      </div>
+      <a class="button yellow" href="mailto:aryan17344@gmail.com">aryan17344@gmail.com</a>
+    </section>
 
-    </main>
-  </div>
+  </main>
 
-  <footer class="footer">
-    <p>&copy; <span id="year"></span> Aryan Khanna</p>
-  </footer>
+  <footer class="footer">&copy; <span id="year"></span> Aryan Khanna</footer>
 
   <script src="projects.js"></script>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const list = document.getElementById("project-list");
-    const filterBar = document.querySelector(".filters");
-
-    // Filters are only useful once there is more than one category.
-    const categories = [...new Set(PROJECTS.map((p) => p.category))];
-    if (categories.length < 2) filterBar.remove();
-
-    categories.forEach((category) => {
-      const button = document.createElement("button");
-      button.className = "filter";
-      button.dataset.filter = category;
-      button.textContent = category;
-      filterBar.appendChild(button);
-    });
-
-    function el(tag, className, text) {
-      const node = document.createElement(tag);
-      if (className) node.className = className;
-      if (text) node.textContent = text;
-      return node;
-    }
-
-    function renderProjects(filter) {
-      list.innerHTML = "";
-      PROJECTS.filter((p) => filter === "all" || p.category === filter).forEach((project) => {
-        const article = el("article", "project");
-
-        const top = el("div", "project-top");
-        top.append(el("span", "category", project.category));
-        if (project.status) top.append(el("span", "status-pill", project.status));
-
-        const title = el("h3", "", project.title);
-        const summary = el("p", "summary", project.summary);
-        article.append(top, title, summary);
-
-        if (project.result) {
-          article.append(el("p", "result", project.result));
-        }
-
-        article.append(el("p", "tech", project.tech.join("  /  ")));
-
-        if (project.link) {
-          const link = el("a", "project-link", "Read more");
-          link.href = project.link;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          article.append(link);
-        }
-
-        list.appendChild(article);
-      });
-    }
-
-    filterBar.addEventListener("click", (event) => {
-      const button = event.target.closest(".filter");
-      if (!button) return;
-      document.querySelectorAll(".filter").forEach((b) => b.classList.remove("active"));
-      button.classList.add("active");
-      renderProjects(button.dataset.filter);
-    });
-
-    renderProjects("all");
-  </script>
+  <script src="site.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
