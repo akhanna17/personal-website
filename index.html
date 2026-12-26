@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aryan Khanna: cybersecurity student at Purdue University. Security projects and contact details.">
+  <title>Aryan Khanna | Security</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="identity">
+        <a class="name" href="#top">Aryan Khanna</a>
+        <p class="role">Cybersecurity student at Purdue University</p>
+      </div>
+
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-links">
+        <a href="https://github.com/akhanna17">GitHub</a>
+      </div>
+    </aside>
+
+    <main id="content" class="content">
+
+      <section id="top" class="intro">
+        <p class="status"><span class="dot" aria-hidden="true"></span>Looking for internships and entry-level roles</p>
+        <h1>I build tools that find security problems early, then explain them clearly.</h1>
+        <p class="lead">
+          I'm studying cybersecurity at Purdue University and exploring different areas of the field.
+          Below is what I've been building.
+        </p>
+      </section>
+
+      <section id="projects" class="block">
+        <header class="block-header">
+          <h2>Projects</h2>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter active" data-filter="all">All</button>
+          </div>
+        </header>
+        <div id="project-list" class="project-list" aria-live="polite"></div>
+      </section>
+
+      <section id="skills" class="block">
+        <h2>Skills</h2>
+        <dl class="skill-list">
+          <dt>Languages</dt>
+          <dd>Python, JavaScript, Bash, HTML, CSS</dd>
+          <dt>Security</dt>
+          <dd>Network device discovery, open port checks, CVE monitoring</dd>
+          <dt>Tools</dt>
+          <dd>Git, GitHub, Flask, Ollama</dd>
+        </dl>
+      </section>
+
+      <section id="about" class="block">
+        <h2>About</h2>
+        <p>
+          I'm a cybersecurity student at Purdue University. I'm still working out which area of security I want to
+          focus on, and I'm using projects like Argus, my personal security dashboard, to explore.
+        </p>
+      </section>
+
+      <section id="contact" class="block">
+        <h2>Contact</h2>
+        <p>The fastest way to reach me is email.</p>
+        <p><a class="email" href="mailto:aryan17344@gmail.com">aryan17344@gmail.com</a></p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Aryan Khanna</p>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const list = document.getElementById("project-list");
+    const filterBar = document.querySelector(".filters");
+
+    // Filters are only useful once there is more than one category.
+    const categories = [...new Set(PROJECTS.map((p) => p.category))];
+    if (categories.length < 2) filterBar.remove();
+
+    categories.forEach((category) => {
+      const button = document.createElement("button");
+      button.className = "filter";
+      button.dataset.filter = category;
+      button.textContent = category;
+      filterBar.appendChild(button);
+    });
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function renderProjects(filter) {
+      list.innerHTML = "";
+      PROJECTS.filter((p) => filter === "all" || p.category === filter).forEach((project) => {
+        const article = el("article", "project");
+
+        const top = el("div", "project-top");
+        top.append(el("span", "category", project.category));
+        if (project.status) top.append(el("span", "status-pill", project.status));
+
+        const title = el("h3", "", project.title);
+        const summary = el("p", "summary", project.summary);
+        article.append(top, title, summary);
+
+        if (project.result) {
+          article.append(el("p", "result", project.result));
+        }
+
+        article.append(el("p", "tech", project.tech.join("  /  ")));
+
+        if (project.link) {
+          const link = el("a", "project-link", "Read more");
+          link.href = project.link;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          article.append(link);
+        }
+
+        list.appendChild(article);
+      });
+    }
+
+    filterBar.addEventListener("click", (event) => {
+      const button = event.target.closest(".filter");
+      if (!button) return;
+      document.querySelectorAll(".filter").forEach((b) => b.classList.remove("active"));
+      button.classList.add("active");
+      renderProjects(button.dataset.filter);
+    });
+
+    renderProjects("all");
+  </script>
+</body>
+</html>
