@@ -71,10 +71,18 @@ function drawSky() {
     add("path", "track " + year.id, { d: lines[i].d });
     lines[i].stops.forEach(([cx, cy]) => add("circle", "sky-stop", { cx, cy, r: 8 }));
   });
+  // A black and gold train, for Purdue. The first car has a gold nose and a headlight.
   [0, 1, 2].forEach((n) => {
-    const car = add("rect", "train", { x: -25, y: -13, width: 50, height: 26, rx: n === 2 ? 11 : 6 });
+    const car = add("g", "train", {});
+    const part = (className, x, y, width, height, rx = 0) =>
+      car.append(add("rect", className, { x, y, width, height, rx }));
+    part("train-body", -32, -16, 64, 32, n === 0 ? 12 : 6);
+    if (n === 0) part("train-gold", 17, -11, 9, 22, 4);
+    part("train-gold", -27, 5, n === 0 ? 40 : 54, 5);
+    for (let x = -25; x < (n === 0 ? 10 : 20); x += 13) part("train-window", x, -10, 9, 10, 2);
+    if (n === 0) part("train-window", 20, -3, 5, 6, 2);
     car.style.offsetPath = `path("${lines[3].d}")`;
-    car.style.animationDelay = n * 0.55 - 8.5 + "s";
+    car.style.animationDelay = n * 0.68 - 9 + "s";
   });
   sky.append(svg, el("b"));
 }

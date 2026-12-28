@@ -21,6 +21,8 @@
   --card: rgba(255, 255, 255, 0.62);
   --line: rgba(12, 34, 80, 0.14);
   --yellow: #ffcb52;
+  --gold: #d9b665; /* the Purdue touches */
+  --black: #14120e;
 
   /* One color per school year, used for the train lines */
   --freshman: #4fb58e;
@@ -141,12 +143,18 @@ a {
 }
 
 .train {
-  fill: #fff;
-  stroke: var(--navy);
-  stroke-width: 4;
   offset-rotate: auto;
   animation: ride 17s linear infinite;
 }
+
+.train-body {
+  fill: var(--black);
+  stroke: var(--gold);
+  stroke-width: 3;
+}
+
+.train-gold { fill: var(--gold); }
+.train-window { fill: #fff6dc; }
 
 @keyframes ride {
   from { offset-distance: 0%; }
@@ -491,6 +499,20 @@ main {
 .junior { --c: var(--junior); }
 .senior { --c: var(--senior); }
 
+/* A small black and gold station sign */
+.plaque {
+  width: fit-content;
+  margin: 0 0 12px;
+  padding: 5px 14px 5px 12px;
+  border-left: 8px solid var(--gold);
+  border-radius: 6px;
+  background: var(--black);
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
 /* ---------- Subway map page ---------- */
 
 .map-page main {
@@ -508,7 +530,7 @@ main {
   letter-spacing: -0.02em;
 }
 
-.page-head p {
+.page-head p:last-child {
   max-width: 42rem;
   margin-top: 10px;
   font-size: 1.12rem;
@@ -663,8 +685,8 @@ main {
 .terminus {
   padding: 0.5em 1em;
   border-radius: 99px;
-  background: var(--navy);
-  color: #fff;
+  background: var(--black);
+  color: var(--gold);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
