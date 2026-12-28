@@ -14,21 +14,18 @@
 
 /* Change the main colors here. */
 :root {
-  --navy: #0b2250;
-  --ink: #0c1a36;
-  --soft-ink: #36486b;
-  --glass: rgba(222, 234, 251, 0.88);
-  --card: rgba(255, 255, 255, 0.62);
-  --line: rgba(12, 34, 80, 0.14);
-  --yellow: #ffcb52;
-  --gold: #d9b665; /* the Purdue touches */
-  --black: #14120e;
+  --blue: #153a86;
+  --ink: #14264d;
+  --soft-ink: #4a5a7c;
+  --silver: #f3f5f8;
+  --tint: #e6ecf6;
+  --line: #ccd6e8;
 
-  /* One color per school year, used for the train lines */
-  --freshman: #4fb58e;
-  --sophomore: #efb93f;
-  --junior: #e9765f;
-  --senior: #8f7ff0;
+  /* One shade of blue per school year, from light to dark */
+  --freshman: #92b1e6;
+  --sophomore: #7199dc;
+  --junior: #3f68bb;
+  --senior: #153a86;
 
   --display: "Bricolage Grotesque", system-ui, sans-serif;
 }
@@ -42,7 +39,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
-  background: #1f5cb8;
+  background: var(--silver);
 }
 
 body {
@@ -84,12 +81,8 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid #6f95dd;
   outline-offset: 2px;
-}
-
-.glass :focus-visible {
-  outline-color: var(--navy);
 }
 
 .skip-link {
@@ -101,80 +94,47 @@ a {
   left: 1rem;
   top: 1rem;
   padding: 0.5rem 1rem;
-  background: var(--navy);
+  background: var(--blue);
   color: #fff;
   z-index: 10;
 }
 
-/* ---------- Sky ---------- */
+/* ---------- Dial ---------- */
 
-.sky,
-.sky i,
-.sky b,
-.sky svg {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.sky {
+.dial {
+  position: absolute;
   z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: clamp(480px, 100svh - 110px, 780px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
 }
 
-.sky i {
-  opacity: 0;
-  transition: opacity 0.9s ease;
+.dial svg {
+  display: block;
 }
 
-.sky b {
-  background: url("assets/clouds.webp") center bottom / cover no-repeat;
-}
-
-.track {
+.dial-line {
   fill: none;
-  stroke: var(--c);
-  stroke-width: 15;
-  stroke-linejoin: round;
+  stroke: #8ea5d0;
+  stroke-width: 1.2;
 }
 
-.sky-stop {
-  fill: #fff;
+.dial-hour {
+  stroke: var(--blue);
+  stroke-width: 5;
 }
 
-.train {
-  offset-rotate: auto;
-  animation: ride 17s linear infinite;
+.dial-dot {
+  fill: var(--blue);
+  stroke: var(--silver);
+  stroke-width: 5;
+  animation: sweep 60s linear infinite;
 }
 
-.train-body {
-  fill: var(--black);
-  stroke: var(--gold);
-  stroke-width: 3;
-}
-
-.train-gold { fill: var(--gold); }
-.train-window { fill: #fff6dc; }
-
-@keyframes ride {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
-}
-
-/* Morning for freshman year, sunset for senior year */
-[data-sky="all"] { background: linear-gradient(#0f3f91, #3f86dc 75%); }
-[data-sky="freshman"] { background: linear-gradient(#24589f, #7fa9da 45%, #f8d3ae 85%); }
-[data-sky="sophomore"] { background: linear-gradient(#0f4fae, #59a8ee 80%); }
-[data-sky="junior"] { background: linear-gradient(#174a99, #6a9fd8 45%, #f6cd88 88%); }
-[data-sky="senior"] { background: linear-gradient(#2a2f7a, #9a5f9e 45%, #f58e6b 80%); }
-
-html:not([data-year]) [data-sky="all"],
-[data-year="all"] [data-sky="all"],
-[data-year="freshman"] [data-sky="freshman"],
-[data-year="sophomore"] [data-sky="sophomore"],
-[data-year="junior"] [data-sky="junior"],
-[data-year="senior"] [data-sky="senior"] {
-  opacity: 1;
+@keyframes sweep {
+  to { transform: rotate(360deg); }
 }
 
 /* ---------- Top bar ---------- */
@@ -193,13 +153,12 @@ html:not([data-year]) [data-sky="all"],
   gap: 2px;
   padding: 6px;
   border-radius: 99px;
-  background: var(--navy);
+  background: var(--blue);
   color: #fff;
-  box-shadow: 0 8px 24px rgba(5, 18, 48, 0.3);
 }
 
 .nav a {
-  padding: 7px 16px;
+  padding: 10px 16px;
   border-radius: 99px;
   font-size: 15px;
   font-weight: 500;
@@ -214,18 +173,13 @@ html:not([data-year]) [data-sky="all"],
 
 .nav a.here {
   background: #fff;
-  color: var(--navy);
-}
-
-.nav .brand {
-  font-family: var(--display);
-  font-weight: 700;
+  color: var(--blue);
 }
 
 .nav .cta,
 .nav .cta:hover {
-  background: var(--yellow);
-  color: var(--navy);
+  background: #fff;
+  color: var(--blue);
 }
 
 /* ---------- Page ---------- */
@@ -237,26 +191,32 @@ main {
   max-width: 1160px;
   margin: 0 auto;
   padding: 0 16px;
+  overflow-x: clip;
 }
 
 .hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   min-height: calc(100vh - 66px);
   min-height: calc(100svh - 66px);
-  padding-top: 13vh;
   text-align: center;
-  color: #fff;
 }
 
 .hero h1 {
-  font-size: clamp(3rem, 9.5vw, 6.4rem);
+  max-width: 7ch;
+  color: var(--blue);
+  font-size: clamp(3.2rem, 9.5vw, 6.4rem);
   font-weight: 700;
-  line-height: 1;
+  line-height: 0.95;
   letter-spacing: -0.022em;
 }
 
 .hero p {
-  max-width: 32rem;
-  margin: 18px auto 0;
+  max-width: 25rem;
+  margin: 20px auto 0;
   font-size: 1.15rem;
   text-wrap: balance;
 }
@@ -271,30 +231,34 @@ main {
 
 .button {
   display: inline-block;
-  padding: 11px 22px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--blue);
   border-radius: 99px;
-  background: var(--navy);
-  color: #fff;
+  background: #fff;
+  color: var(--blue);
   font-weight: 500;
   text-decoration: none;
-  transition: transform 0.2s;
+  transition: background 0.2s;
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  background: var(--tint);
 }
 
-.button.yellow {
-  background: var(--yellow);
-  color: var(--navy);
+.button.main {
+  background: var(--blue);
+  color: #fff;
 }
 
-.glass {
+.button.main:hover {
+  background: #0f2c69;
+}
+
+.panel {
   padding: 40px;
-  border-radius: 28px;
-  background: var(--glass);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 12px 40px rgba(5, 18, 48, 0.16);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
 }
 
 /* About */
@@ -305,6 +269,11 @@ main {
   font-size: 1.7rem;
   line-height: 1.3;
   text-wrap: balance;
+}
+
+.school-name {
+  margin-bottom: 6px;
+  font: 600 1.35rem/1.3 var(--display);
 }
 
 .hint {
@@ -329,7 +298,7 @@ main {
   color: var(--soft-ink);
 }
 
-/* Experience: each job is a stop on one line */
+/* Experience: the jobs sit on one line */
 .jobs {
   display: grid;
   gap: 16px;
@@ -342,9 +311,7 @@ main {
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   gap: 12px 40px;
   margin-left: 44px;
-  padding: 28px;
-  border-radius: 18px;
-  background: var(--card);
+  padding: 24px 0 36px;
 }
 
 .job::before,
@@ -354,39 +321,35 @@ main {
 }
 
 .job::before {
-  left: -34px;
-  top: 63px;
-  bottom: -79px;
-  width: 10px;
-  background: var(--yellow);
+  left: -31px;
+  top: 56px;
+  bottom: -56px;
+  width: 2px;
+  background: var(--blue);
 }
 
 .job:last-child::before {
   bottom: 0;
-  border-radius: 0 0 5px 5px;
 }
 
 .job::after {
-  left: -42px;
-  top: 50px;
-  width: 26px;
-  height: 26px;
-  border: 5px solid var(--navy);
+  left: -40px;
+  top: 46px;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--blue);
   border-radius: 50%;
   background: #fff;
 }
 
 .company {
-  display: grid;
-  place-items: center;
-  width: 154px;
-  height: 70px;
-  margin-bottom: 16px;
-  border-radius: 12px;
-  background: #fff;
+  display: flex;
+  align-items: center;
+  height: 62px;
+  margin-bottom: 14px;
 }
 
-.company img {
+.company svg {
   display: block;
 }
 
@@ -426,63 +389,85 @@ main {
   list-style: disc;
 }
 
-/* Project cards */
+/* Project list: one quiet row each. The whole row opens the details. */
 .featured,
 .more {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 28px;
-}
-
-.more {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  margin-top: 20px;
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px;
-  border-radius: 18px;
-  background: var(--card);
+  position: relative;
+  padding: 22px 44px 24px 0;
+  border-top: 1px solid var(--line);
 }
 
 .card h3 {
+  margin: 2px 0 6px;
   font-size: 1.4rem;
 }
 
-.team {
-  color: var(--soft-ink);
-  font-size: 0.92rem;
+.card .open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.more-button,
+.card .open::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card .open::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 9px;
+  height: 9px;
+  border: solid var(--blue);
+  border-width: 2px 2px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+  transition: right 0.2s;
+}
+
+.card:hover .open {
+  color: var(--blue);
+}
+
+.card:hover .open::after {
+  right: 6px;
+}
+
+.label {
+  color: var(--blue);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 .fold summary {
   width: fit-content;
   padding: 8px 18px;
   border: 0;
   border-radius: 99px;
-  background: var(--navy);
-  color: #fff;
+  background: var(--tint);
+  color: var(--ink);
   font: inherit;
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
 }
 
-.card .chips {
-  margin-top: auto;
-}
-
-.more .more-button {
-  margin-top: auto;
-}
-
-.more-button:hover,
 .fold summary:hover {
-  background: #1a3a78;
+  background: var(--line);
 }
 
 .fold {
@@ -510,7 +495,7 @@ main {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.022em;
-  color: #1a4fa8;
+  color: var(--blue);
 }
 
 .chips {
@@ -523,17 +508,16 @@ main {
 .chips li {
   padding: 2px 10px;
   border-radius: 99px;
-  background: rgba(18, 60, 140, 0.1);
+  background: var(--tint);
   font-size: 0.82rem;
 }
 
 .more .card {
-  padding: 18px;
-  font-size: 0.94rem;
+  padding-block: 16px 18px;
 }
 
 .more .card h3 {
-  font-size: 1.12rem;
+  font-size: 1.15rem;
 }
 
 .pills {
@@ -546,7 +530,7 @@ main {
   padding: 8px 16px;
   border: 0;
   border-radius: 99px;
-  background: var(--card);
+  background: var(--tint);
   color: var(--ink);
   font: inherit;
   font-size: 15px;
@@ -554,16 +538,16 @@ main {
 }
 
 .pills button:hover {
-  background: #fff;
+  background: var(--line);
 }
 
 .pills button[aria-pressed="true"] {
-  background: var(--navy);
+  background: var(--blue);
   color: #fff;
 }
 
 .project-links {
-  margin-top: 24px;
+  margin-top: 18px;
 }
 
 /* School */
@@ -578,14 +562,14 @@ main {
 .school a {
   display: block;
   height: 100%;
-  padding: 18px;
-  border-radius: 18px;
-  background: var(--card);
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--tint);
   text-decoration: none;
 }
 
 .school a:hover {
-  background: #fff;
+  background: var(--line);
 }
 
 .school b {
@@ -610,10 +594,7 @@ main {
 .footer {
   width: fit-content;
   margin: 32px auto;
-  padding: 6px 16px;
-  border-radius: 99px;
-  background: var(--navy);
-  color: #fff;
+  color: var(--soft-ink);
   font-size: 0.9rem;
 }
 
@@ -622,29 +603,14 @@ main {
 .junior { --c: var(--junior); }
 .senior { --c: var(--senior); }
 
-/* A small black and gold station sign */
-.plaque {
-  width: fit-content;
-  margin: 0 0 12px;
-  padding: 5px 14px 5px 12px;
-  border-left: 8px solid var(--gold);
-  border-radius: 6px;
-  background: var(--black);
-  color: var(--gold);
-  font-family: var(--display);
-  font-size: 1rem;
-  font-weight: 600;
-}
+/* ---------- Timeline page ---------- */
 
-/* ---------- Subway map page ---------- */
-
-.map-page main {
-  gap: 24px;
+.time-page main {
+  gap: 28px;
 }
 
 .page-head {
   padding-top: 36px;
-  color: #fff;
 }
 
 .page-head h1 {
@@ -653,171 +619,199 @@ main {
   letter-spacing: -0.02em;
 }
 
-.page-head p:last-child {
-  max-width: 42rem;
+.page-head p {
+  max-width: 50rem;
   margin-top: 10px;
   font-size: 1.12rem;
 }
 
-.map-panel {
-  padding: 24px;
+.clock {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  align-items: start;
+  gap: 56px;
 }
 
-.map-frame {
-  container-type: inline-size;
-  margin-top: 16px;
-  border-radius: 18px;
-  background: #fff;
-}
-
-/* Everything on the map is placed in % and sized in cqw, so it scales as one drawing. */
-.map {
+.clock-face {
   position: relative;
-  aspect-ratio: 1240 / 880;
-  font-size: 1.27cqw;
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  aspect-ratio: 1;
+  padding: 4%;
 }
 
-.map svg {
+.clock-face svg {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  pointer-events: none;
 }
 
-.map .track {
-  stroke-width: 13;
-}
-
-.track.later {
-  stroke: #9aa8c2;
-  stroke-width: 6;
-  stroke-dasharray: 10 9;
-}
-
-.map .track,
-.line {
-  transition: opacity 0.35s;
-}
-
-.map .dim {
-  opacity: 0.2;
-}
-
-.line-name,
-.stop,
-.terminus {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-}
-
-.bullet {
+/* Four quarter circles, in clock order from the top right */
+.quarter {
   display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.5em;
-  height: 2.5em;
-  border-radius: 50%;
-  background: var(--c);
-  color: var(--navy);
-  font-family: var(--display);
-  font-weight: 700;
-}
-
-.line-name {
-  font-family: var(--display);
-  font-size: 1.25em;
-  font-weight: 700;
-}
-
-.line-name .bullet {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  outline: 0.25em solid #fff;
-}
-
-.line-name span:last-child {
-  position: absolute;
-  top: 1.6em;
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-
-.freshman .line-name span:last-child {
-  top: -0.75em;
-  left: 1.8em;
-  transform: none;
-}
-
-.stop {
-  --dot: 1.15em;
-  display: flex;
-  align-items: center;
-  gap: 0.75em;
-  width: max-content;
-  max-width: 20.5em;
-  margin-left: calc(var(--dot) / -2);
-  padding: 0.35em 0.5em 0.35em 0;
+  place-content: center;
   border: 0;
-  background: none;
+  background: var(--tint);
   color: var(--ink);
+  font: 600 clamp(1.15rem, 2.4vw, 1.6rem)/1.2 var(--display);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.quarter small {
+  display: block;
+  margin-top: 2px;
+  font: 1rem/1.4 "Instrument Sans", system-ui, sans-serif;
+}
+
+.quarter.freshman { grid-area: 1 / 2; border-top-right-radius: 100%; }
+.quarter.sophomore { grid-area: 2 / 2; border-bottom-right-radius: 100%; }
+.quarter.junior { grid-area: 2 / 1; border-bottom-left-radius: 100%; }
+.quarter.senior { grid-area: 1 / 1; border-top-left-radius: 100%; }
+
+.quarter:hover {
+  background: var(--line);
+}
+
+.quarter[aria-pressed="true"] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.quarter:focus-visible,
+.summer:focus-visible {
+  z-index: 1;
+}
+
+.summer {
+  position: absolute;
+  min-width: 100px;
+  padding: 10px 14px;
+  border: 2px solid var(--blue);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--blue);
   font: inherit;
+  font-weight: 600;
   line-height: 1.2;
-  text-align: left;
-  transform: translateY(-50%);
   cursor: pointer;
 }
 
-.stop::before {
+.summer.verizon { bottom: 7%; left: 50%; transform: translateX(-50%); }
+.summer.comcast { top: 50%; left: 6%; transform: translateY(-50%); }
+
+.summer:hover {
+  background: var(--tint);
+}
+
+.summer[aria-pressed="true"] {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* The hand is short, so it never covers a name. */
+.hand {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.hand::before,
+.hand::after {
   content: "";
-  flex: none;
-  width: var(--dot);
-  height: var(--dot);
-  border: 0.22em solid var(--navy);
+  position: absolute;
+  left: 50%;
+}
+
+.hand::before {
+  bottom: 50%;
+  width: 10px;
+  height: 17%;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: var(--blue);
+  transform: translateX(-50%);
+}
+
+.hand::after {
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  border: 7px solid var(--blue);
   border-radius: 50%;
+  outline: 2px solid #fff;
   background: #fff;
-  transition: transform 0.15s;
+  transform: translate(-50%, -50%);
 }
 
-.stop.medium {
-  --dot: 1.5em;
+.picked .short {
+  margin: 14px 0 20px;
+}
+
+.names {
+  margin-top: 14px;
+}
+
+.names button {
+  position: relative;
+  width: 100%;
+  padding: 10px 32px 10px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
   font-weight: 500;
+  text-align: left;
+  cursor: pointer;
 }
 
-.stop.big {
-  --dot: 2.1em;
-  font-size: 1.1em;
-  font-weight: 700;
-  max-width: 16em;
+.names button:hover {
+  color: var(--blue);
 }
 
-.sophomore .stop.medium {
-  max-width: 16.5em;
+.names button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--blue);
+  border-width: 2px 2px 0 0;
+  transform: translateY(-50%) rotate(45deg);
 }
 
-.stop:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.fold.all {
+  margin-top: 0;
+  padding-block: 24px;
 }
 
-.stop:hover::before {
-  transform: scale(1.2);
-  background: var(--yellow);
+.fold.all[open] summary {
+  margin-bottom: 0;
 }
 
-.terminus {
-  padding: 0.5em 1em;
-  border-radius: 99px;
-  background: var(--black);
-  color: var(--gold);
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-  transform: translate(-1.6em, -50%);
+.year-group {
+  margin-top: 28px;
 }
 
-/* The sign that opens for a stop */
-.stop-sign {
+.year-group h2 {
+  font-size: 1.4rem;
+}
+
+.year-group .names {
+  columns: 2;
+  column-gap: 48px;
+}
+
+.year-group li {
+  break-inside: avoid;
+}
+
+/* The box that opens for a project */
+.details {
   width: min(560px, calc(100vw - 24px));
   max-height: calc(100vh - 32px);
   padding: 0;
@@ -828,16 +822,16 @@ main {
   box-shadow: 0 24px 70px rgba(5, 18, 48, 0.45);
 }
 
-.stop-sign::backdrop {
+.details::backdrop {
   background: rgba(8, 24, 60, 0.55);
 }
 
-.stop-band {
+.details-band {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 14px 16px 14px 24px;
-  background: var(--navy);
+  background: var(--blue);
   color: #fff;
   font-weight: 500;
 }
@@ -859,30 +853,19 @@ main {
   background: rgba(255, 255, 255, 0.16);
 }
 
-.stop-body {
+.details-body {
   display: grid;
-  gap: 12px;
-  padding: 24px;
+  gap: 16px;
+  padding: 24px 24px 28px;
 }
 
-.stop-body h2 {
+.details-body h2 {
   font-size: 1.75rem;
 }
 
-.stop-body h3 {
+.details-body h3 {
   margin-bottom: 4px;
   font-size: 1.05rem;
-}
-
-.stop-panel {
-  display: grid;
-  align-content: start;
-  gap: 16px;
-  min-height: 150px;
-}
-
-.stop-panel[hidden] {
-  display: none;
 }
 
 .short {
@@ -890,110 +873,16 @@ main {
   line-height: 1.4;
 }
 
-.tabs {
-  display: flex;
-  gap: 4px;
-  width: fit-content;
-  padding: 4px;
-  border-radius: 99px;
-  background: #e3ebf8;
-}
-
-.tabs button {
-  padding: 8px 20px;
-  border: 0;
-  border-radius: 99px;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.tabs button[aria-selected="true"] {
-  background: var(--navy);
-  color: #fff;
-}
-
-.stop-nav {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 24px 24px;
-}
-
-.stop-nav .button {
-  border: 0;
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.stop-nav .button:disabled {
-  visibility: hidden;
-}
-
-/* Smaller screens: the map becomes one long line, top to bottom */
 @media (max-width: 960px) {
-  .map {
-    aspect-ratio: auto;
-    padding: 20px 16px;
-    font-size: 16px;
+  .clock {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 
-  .map svg {
-    display: none;
-  }
-
-  .line-name,
-  .stop,
-  .terminus,
-  .line-name .bullet,
-  .line-name span:last-child,
-  .freshman .line-name span:last-child {
-    position: static;
-    transform: none;
-  }
-
-  .line {
-    position: relative;
-    padding-bottom: 20px;
-  }
-
-  .line::before {
-    content: "";
-    position: absolute;
-    left: 19px;
-    top: 20px;
-    bottom: -4px;
-    width: 12px;
-    background: var(--c);
-  }
-
-  .line.dim {
-    display: none;
-  }
-
-  .line-name {
-    position: relative;
-    inset: auto;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding-bottom: 6px;
-  }
-
-  .stop,
-  .stop.big {
-    position: relative;
-    inset: auto;
-    max-width: 100%;
-    min-height: 46px;
-    margin-left: calc(25px - var(--dot) / 2);
-    gap: calc(39px - var(--dot) / 2);
-  }
-
-  .terminus {
-    display: inline-block;
+  .clock-face {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
   }
 }
 
@@ -1010,20 +899,17 @@ main {
   .job {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
-    margin-left: 26px;
-    padding: 20px;
+    margin-left: 32px;
+    padding: 18px 0 28px;
   }
 
   .job::before {
-    left: -25px;
-    width: 8px;
+    left: -23px;
   }
 
   .job::after {
     left: -32px;
-    top: 44px;
-    width: 22px;
-    height: 22px;
+    top: 40px;
   }
 
   .job-work {
@@ -1035,10 +921,14 @@ main {
     gap: 10px;
   }
 
-
   .nav a {
-    padding: 7px 5px;
-    font-size: clamp(12px, 3.45vw, 13.5px);
+    padding: 11px 6px;
+    font-size: clamp(12.5px, 3.8vw, 15px);
+  }
+
+  /* Fewer links, so the rest are easier to read and tap */
+  .nav a[href$="#school"] {
+    display: none;
   }
 
   .nav .cta {
@@ -1049,17 +939,13 @@ main {
     gap: 28px;
   }
 
-  .glass {
+  .panel {
     padding: 22px;
     border-radius: 22px;
   }
 
   .actions .button {
     padding: 11px 17px;
-  }
-
-  .map-panel {
-    padding: 14px;
   }
 
   .featured,
@@ -1073,6 +959,61 @@ main {
     font-size: 1.4rem;
   }
 
+  .quarter {
+    font-size: clamp(0.95rem, 4.6vw, 1.15rem);
+  }
+
+  .quarter.sophomore,
+  .quarter.junior {
+    padding-bottom: 14%;
+  }
+
+  /* The years show under the dial instead. */
+  .quarter small {
+    display: none;
+  }
+
+  .summer {
+    min-width: 76px;
+    padding: 11px 8px;
+    font-size: 0.92rem;
+  }
+
+  .hand::before {
+    width: 8px;
+    height: 15%;
+  }
+
+  .hand::after {
+    width: 24px;
+    height: 24px;
+    border-width: 5px;
+  }
+
+  .year-group .names {
+    columns: 1;
+  }
+}
+
+/* Small phones: shrink the menu so it always fits on one line. */
+@media (max-width: 420px) {
+  .nav-wrap {
+    padding: 0 6px;
+  }
+
+  .nav {
+    gap: 0;
+    padding: 4px;
+  }
+
+  .nav a {
+    padding: 11px 4px;
+    font-size: clamp(11.5px, 3.6vw, 14px);
+  }
+
+  .nav .cta {
+    padding-inline: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1080,14 +1021,12 @@ main {
     scroll-behavior: auto;
   }
 
-  .sky i,
-  .map .track,
-  .line,
+  .hand,
   .button {
     transition: none;
   }
 
-  .train {
-    animation-play-state: paused;
+  .dial-dot {
+    animation: none;
   }
 }

@@ -1,6 +1,20 @@
-// Shared by both pages: small helpers, the sign for a stop, the sky and the top bar.
+// Shared by both pages: small helpers, the project details, the dial and the top bar.
 
 const SVG = "http://www.w3.org/2000/svg";
+
+function shape(parent, tag, className, values = {}) {
+  const node = document.createElementNS(SVG, tag);
+  if (className) node.setAttribute("class", className);
+  Object.entries(values).forEach(([k, v]) => node.setAttribute(k, v));
+  parent.append(node);
+  return node;
+}
+
+// A point on a dial. 0 degrees is the top, and it goes clockwise.
+function onDial(degrees, r) {
+  const angle = (degrees / 180) * Math.PI;
+  return [(Math.sin(angle) * r).toFixed(1), (-Math.cos(angle) * r).toFixed(1)];
+}
 
 // Every project in one list. Each one knows its year and has an id for links.
 const PROJECTS = YEARS.flatMap((year) =>
@@ -37,12 +51,11 @@ function pills(parent, options, onChoose) {
   });
 }
 
-/* ---------- The sign for one stop ----------
-   "Quick look" shows one line. "More" shows the whole story. */
+/* ---------- The details for one project ---------- */
 
-const sign = el("dialog", "stop-sign");
-sign.setAttribute("aria-labelledby", "stop-title");
-document.body.append(sign);
+const details = el("dialog", "details");
+details.setAttribute("aria-labelledby", "details-title");
+document.body.append(details);
 
 function button(className, text, onClick) {
   const node = el("button", className, text);
@@ -57,141 +70,81 @@ function part(title, content) {
   return box;
 }
 
+// One paragraph, or a list when there are several steps.
+function words(text) {
+  if (!Array.isArray(text)) return el("p", "", text);
+  const list = el("ul", "points");
+  text.forEach((step) => list.append(el("li", "", step)));
+  return list;
+}
+
+function teamText(project) {
+  if (!project.team) return "";
+  return project.team === true ? "Team project" : "Team of " + project.team;
+}
+
 function statLine(project) {
   const stat = el("p", "stat");
   stat.append(el("strong", "", project.stat[0]), " " + project.stat[1]);
   return stat;
 }
 
-// ride is the list that Back and Next move through. Without it there are no such buttons.
-function openStop(project, ride, tab = "quick") {
-  sign.className = "stop-sign " + project.year.id;
-
-  const band = el("div", "stop-band");
-  const close = button("close", "\u00d7", () => sign.close());
+function openProject(project) {
+  const band = el("div", "details-band");
+  const close = button("close", "\u00d7", () => details.close());
   close.setAttribute("aria-label", "Close");
   band.append(
-    el("span", "bullet", String(YEARS.indexOf(project.year) + 1)),
-    el("span", "", project.year.name + " year" + (project.team ? ", team project" : "")),
+    el("span", "", [project.year.name + " year", project.when, teamText(project)].filter(Boolean).join(", ")),
     close
   );
 
   const title = el("h2", "", project.title);
-  title.id = "stop-title";
+  title.id = "details-title";
 
-  const quick = el("div", "stop-panel");
-  quick.append(el("p", "short", project.short || project.summary));
-  if (project.stat) quick.append(statLine(project));
+  const body = el("div", "details-body");
+  body.append(title, el("p", "short", project.short));
+  if (project.stat) body.append(statLine(project));
+  if (project.problem) body.append(part("The problem", el("p", "", project.problem)));
+  body.append(part(project.team ? "What we did" : "What I did", words(project.summary)));
+  if (project.myPart) body.append(part("My part", el("p", "", project.myPart)));
+  if (project.result) body.append(part("The result", el("p", "", project.result)));
+  if (project.tech) body.append(part("Tools", chips(project.tech)));
+  if (project.link) body.append(projectLink(project));
 
-  const more = el("div", "stop-panel");
-  if (project.problem) more.append(part("The problem", el("p", "", project.problem)));
-  more.append(part(project.team ? "What we did" : "What I did", el("p", "", project.summary)));
-  if (project.myPart) more.append(part("My part", el("p", "", project.myPart)));
-  if (project.result) more.append(part("The result", el("p", "", project.result)));
-  if (project.tech) more.append(part("Tools", chips(project.tech)));
-  if (project.link) more.append(projectLink(project));
-
-  const tabs = el("div", "tabs");
-  tabs.setAttribute("role", "tablist");
-  const panels = { quick, more };
-  const show = (name) => {
-    Object.entries(panels).forEach(([key, panel]) => {
-      panel.hidden = key !== name;
-      const own = tabs.querySelector("#tab-" + key);
-      own.setAttribute("aria-selected", key === name);
-      own.tabIndex = key === name ? 0 : -1;
-    });
-  };
-  [["quick", "Quick look"], ["more", "More"]].forEach(([key, label]) => {
-    const own = button("", label, () => show(key));
-    own.id = "tab-" + key;
-    own.setAttribute("role", "tab");
-    own.setAttribute("aria-controls", "panel-" + key);
-    panels[key].id = "panel-" + key;
-    panels[key].setAttribute("role", "tabpanel");
-    panels[key].setAttribute("aria-labelledby", own.id);
-    tabs.append(own);
-  });
-  tabs.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    const other = tabs.querySelector('[aria-selected="false"]');
-    show(other.id.slice(4));
-    other.focus();
-  });
-  show(tab);
-
-  const body = el("div", "stop-body");
-  body.append(title, tabs, quick, more);
-  sign.replaceChildren(band, body);
-
-  if (ride) {
-    const at = ride.indexOf(project);
-    const nav = el("div", "stop-nav");
-    const back = button("button", "Back", () => openStop(ride[at - 1], ride));
-    const next = button("button yellow", "Next stop", () => openStop(ride[at + 1], ride));
-    back.disabled = at === 0;
-    next.disabled = at === ride.length - 1;
-    nav.append(back, next);
-    sign.append(nav);
-    if (sign.open && !next.disabled) next.focus();
-  }
-  if (!sign.open) sign.showModal();
-  sign.scrollTop = 0;
+  details.replaceChildren(band, body);
+  details.showModal();
+  details.scrollTop = 0;
 }
 
-// A click outside the sign closes it.
-sign.addEventListener("click", (event) => {
-  if (event.target === sign) sign.close();
+// A click outside closes it.
+details.addEventListener("click", (event) => {
+  if (event.target === details) details.close();
 });
 
-/* ---------- Sky ---------- */
+/* ---------- Dial ---------- */
 
-// Four train lines, one for each school year, run through the sky behind the clouds.
-function drawSky() {
-  const sky = document.querySelector(".sky");
-  ["all", ...YEARS.map((y) => y.id)].forEach((id) => {
-    const layer = el("i");
-    layer.dataset.sky = id;
-    sky.append(layer);
-  });
+// The lines of a ring of marks, one every so many degrees.
+function marks(step, outer, inner, skip) {
+  let d = "";
+  for (let n = 0; n * step < 360; n++) {
+    if (skip && n % skip === 0) continue;
+    d += "M" + onDial(n * step, outer).join(" ") + "L" + onDial(n * step, inner).join(" ");
+  }
+  return d;
+}
 
-  const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("viewBox", "0 0 1800 1000");
-  svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
-  const add = (tag, className, values) => {
-    const node = document.createElementNS(SVG, tag);
-    node.setAttribute("class", className);
-    Object.entries(values).forEach(([k, v]) => node.setAttribute(k, v));
-    svg.append(node);
-    return node;
-  };
-
-  // The senior line climbs out of the clouds, and the train rides it.
-  const lines = [
-    { d: "M0 690H520L640 570H1800", stops: [[440, 690], [760, 570], [930, 570], [1100, 570]] },
-    { d: "M0 580H380L480 680H1010L1130 800H1800", stops: [[540, 680], [640, 680]] },
-    { d: "M0 740H560L680 620H1060L1180 740H1800", stops: [[480, 740], [850, 620], [1000, 620]] },
-    { d: "M700 1000L1080 620H1190L1830 -20", stops: [[1260, 550], [1390, 420], [1520, 290]] },
-  ];
-  YEARS.forEach((year, i) => {
-    if (!lines[i]) return;
-    add("path", "track " + year.id, { d: lines[i].d });
-    lines[i].stops.forEach(([cx, cy]) => add("circle", "sky-stop", { cx, cy, r: 8 }));
-  });
-  // A black and gold train, for Purdue. The first car has a gold nose and a headlight.
-  [0, 1, 2].forEach((n) => {
-    const car = add("g", "train", {});
-    const part = (className, x, y, width, height, rx = 0) =>
-      car.append(add("rect", className, { x, y, width, height, rx }));
-    part("train-body", -32, -16, 64, 32, n === 0 ? 12 : 6);
-    if (n === 0) part("train-gold", 17, -11, 9, 22, 4);
-    part("train-gold", -27, 5, n === 0 ? 40 : 54, 5);
-    for (let x = -25; x < (n === 0 ? 10 : 20); x += 13) part("train-window", x, -10, 9, 10, 2);
-    if (n === 0) part("train-window", 20, -3, 5, 6, 2);
-    car.style.offsetPath = `path("${lines[3].d}")`;
-    car.style.animationDelay = n * 0.68 - 9 + "s";
-  });
-  sky.append(svg, el("b"));
+// A thin ring around the name, like the edge of a watch. The dot shows the real seconds.
+function drawDial() {
+  const dial = document.getElementById("dial");
+  if (!dial) return;
+  const svg = shape(dial, "svg", "", { viewBox: "-500 -500 1000 1000" });
+  shape(svg, "circle", "dial-line", { r: 480 });
+  shape(svg, "path", "dial-line", { d: marks(1.2, 480, 470, 5) });
+  shape(svg, "path", "dial-line", { d: marks(6, 480, 460, 5) });
+  shape(svg, "path", "dial-hour", { d: marks(30, 480, 440) });
+  const dot = shape(svg, "circle", "dial-dot", { cx: 0, cy: -480, r: 8 });
+  const now = new Date();
+  dot.style.animationDelay = -(now.getSeconds() + now.getMilliseconds() / 1000) + "s";
 }
 
 /* ---------- Top bar ---------- */
@@ -210,6 +163,6 @@ function watchSections() {
   links.forEach((a) => watcher.observe(document.querySelector(a.hash)));
 }
 
-drawSky();
+drawDial();
 watchSections();
 document.getElementById("year").textContent = new Date().getFullYear();

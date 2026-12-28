@@ -1,4 +1,4 @@
-// The home page: project cards from YEARS in projects.js, newest first.
+// The home page: a short row for each project from YEARS in projects.js, newest first.
 
 const newestFirst = [...YEARS].reverse().flatMap((year) => PROJECTS.filter((p) => p.year === year));
 const more = document.getElementById("more");
@@ -6,13 +6,11 @@ const topics = document.getElementById("topics");
 
 function card(project) {
   const article = el("article", "card");
-  article.append(el("h3", "", project.title), el("p", "", project.short || project.summary));
-  if (project.stat) article.append(statLine(project));
-  if (project.size === "big") article.append(chips(project.tech.slice(0, 3)));
-  if (project.team) article.append(el("p", "team", "Team project"));
-  const more = button("more-button", "More", () => openStop(project, null, "more"));
-  more.setAttribute("aria-label", "More about " + project.title);
-  article.append(more);
+  const open = button("open", project.title, () => openProject(project));
+  open.setAttribute("aria-haspopup", "dialog");
+  const title = el("h3");
+  title.append(open);
+  article.append(el("p", "label", project.topic), title, el("p", "", project.short));
   return article;
 }
 
@@ -27,4 +25,6 @@ document.getElementById("featured").append(...newestFirst.filter((p) => p.size =
 const used = [...new Set(newestFirst.filter((p) => p.size === "medium").map((p) => p.topic))];
 pills(topics, ["All", ...used].map((t) => [t, t]), chooseTopic);
 chooseTopic("All");
-document.getElementById("all-link").textContent = "See all " + PROJECTS.length + " stops on my map";
+document.getElementById("more-title").textContent =
+  "Show " + newestFirst.filter((p) => p.size === "medium").length + " more projects";
+document.getElementById("all-link").textContent = "See all " + PROJECTS.length + " on my timeline";
