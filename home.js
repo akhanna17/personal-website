@@ -6,19 +6,13 @@ const topics = document.getElementById("topics");
 
 function card(project) {
   const article = el("article", "card");
-  article.append(
-    el("h3", "", project.title),
-    el("p", "when", project.year.name + " year" + (project.team ? ", team project" : "")),
-    el("p", "", project.summary)
-  );
-  if (project.stat) {
-    const stat = el("p", "stat");
-    stat.append(el("strong", "", project.stat[0]), " " + project.stat[1]);
-    article.append(stat);
-  }
-  if (project.stat && project.result) article.append(el("p", "result", project.result));
-  article.append(chips(project.tech));
-  if (project.link) article.append(projectLink(project));
+  article.append(el("h3", "", project.title), el("p", "", project.short || project.summary));
+  if (project.stat) article.append(statLine(project));
+  if (project.size === "big") article.append(chips(project.tech.slice(0, 3)));
+  if (project.team) article.append(el("p", "team", "Team project"));
+  const more = button("more-button", "More", () => openStop(project, null, "more"));
+  more.setAttribute("aria-label", "More about " + project.title);
+  article.append(more);
   return article;
 }
 

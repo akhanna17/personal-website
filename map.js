@@ -2,7 +2,6 @@
 
 const map = document.getElementById("map");
 const yearButtons = document.getElementById("years");
-const sign = document.getElementById("stop");
 
 const WIDTH = 1240;
 const HEIGHT = 880;
@@ -72,56 +71,18 @@ function drawMap() {
       const y = first + ((last - first) * used) / total;
       const button = el("button", "stop " + (project.size || "small"), project.title);
       button.type = "button";
-      button.addEventListener("click", () => openStop(RIDE.indexOf(project)));
+      button.addEventListener("click", () => openStop(project, RIDE));
       place(button, across(route.points, y), y);
       line.append(button);
     });
     map.append(line);
   });
 
-  const next = el("a", "terminus", "Next stop: an internship");
+  const next = el("a", "terminus", "Next stop: a cyber job");
   next.href = "index.html#contact";
   place(next, ...LATER[1]);
   map.append(next);
 }
-
-/* ---------- The sign for one stop ---------- */
-
-let current = 0;
-
-function openStop(index) {
-  current = index;
-  const project = RIDE[index];
-  sign.className = "stop-sign " + project.year.id;
-  document.getElementById("stop-line").textContent = YEARS.indexOf(project.year) + 1;
-  document.getElementById("stop-when").textContent = project.year.name + " year" + (project.team ? ", team project" : "");
-
-  const title = el("h2", "", project.title);
-  title.id = "stop-title";
-  const parts = [title, el("p", "", project.summary)];
-  if (project.stat) {
-    const stat = el("p", "stat");
-    stat.append(el("strong", "", project.stat[0]), " " + project.stat[1]);
-    parts.push(stat);
-  }
-  if (project.result) parts.push(el("p", "result", project.result));
-  if (project.tech) parts.push(chips(project.tech));
-  if (project.link) parts.push(projectLink(project));
-  document.getElementById("stop-body").replaceChildren(...parts);
-
-  document.getElementById("stop-back").disabled = index === 0;
-  document.getElementById("stop-next").disabled = index === RIDE.length - 1;
-  if (!sign.open) sign.showModal();
-  sign.scrollTop = 0;
-}
-
-document.getElementById("stop-back").addEventListener("click", () => openStop(current - 1));
-document.getElementById("stop-next").addEventListener("click", () => openStop(current + 1));
-document.getElementById("stop-close").addEventListener("click", () => sign.close());
-// A click outside the sign closes it.
-sign.addEventListener("click", (event) => {
-  if (event.target === sign) sign.close();
-});
 
 /* ---------- Choosing a year ---------- */
 

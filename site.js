@@ -1,4 +1,4 @@
-// Shared by both pages: small helpers, the sky and the top bar.
+// Shared by both pages: small helpers, the sign for a stop, the sky and the top bar.
 
 const SVG = "http://www.w3.org/2000/svg";
 
@@ -36,6 +36,113 @@ function pills(parent, options, onChoose) {
     parent.append(button);
   });
 }
+
+/* ---------- The sign for one stop ----------
+   "Quick look" shows one line. "More" shows the whole story. */
+
+const sign = el("dialog", "stop-sign");
+sign.setAttribute("aria-labelledby", "stop-title");
+document.body.append(sign);
+
+function button(className, text, onClick) {
+  const node = el("button", className, text);
+  node.type = "button";
+  node.addEventListener("click", onClick);
+  return node;
+}
+
+function part(title, content) {
+  const box = el("div");
+  box.append(el("h3", "", title), content);
+  return box;
+}
+
+function statLine(project) {
+  const stat = el("p", "stat");
+  stat.append(el("strong", "", project.stat[0]), " " + project.stat[1]);
+  return stat;
+}
+
+// ride is the list that Back and Next move through. Without it there are no such buttons.
+function openStop(project, ride, tab = "quick") {
+  sign.className = "stop-sign " + project.year.id;
+
+  const band = el("div", "stop-band");
+  const close = button("close", "\u00d7", () => sign.close());
+  close.setAttribute("aria-label", "Close");
+  band.append(
+    el("span", "bullet", String(YEARS.indexOf(project.year) + 1)),
+    el("span", "", project.year.name + " year" + (project.team ? ", team project" : "")),
+    close
+  );
+
+  const title = el("h2", "", project.title);
+  title.id = "stop-title";
+
+  const quick = el("div", "stop-panel");
+  quick.append(el("p", "short", project.short || project.summary));
+  if (project.stat) quick.append(statLine(project));
+
+  const more = el("div", "stop-panel");
+  if (project.problem) more.append(part("The problem", el("p", "", project.problem)));
+  more.append(part(project.team ? "What we did" : "What I did", el("p", "", project.summary)));
+  if (project.myPart) more.append(part("My part", el("p", "", project.myPart)));
+  if (project.result) more.append(part("The result", el("p", "", project.result)));
+  if (project.tech) more.append(part("Tools", chips(project.tech)));
+  if (project.link) more.append(projectLink(project));
+
+  const tabs = el("div", "tabs");
+  tabs.setAttribute("role", "tablist");
+  const panels = { quick, more };
+  const show = (name) => {
+    Object.entries(panels).forEach(([key, panel]) => {
+      panel.hidden = key !== name;
+      const own = tabs.querySelector("#tab-" + key);
+      own.setAttribute("aria-selected", key === name);
+      own.tabIndex = key === name ? 0 : -1;
+    });
+  };
+  [["quick", "Quick look"], ["more", "More"]].forEach(([key, label]) => {
+    const own = button("", label, () => show(key));
+    own.id = "tab-" + key;
+    own.setAttribute("role", "tab");
+    own.setAttribute("aria-controls", "panel-" + key);
+    panels[key].id = "panel-" + key;
+    panels[key].setAttribute("role", "tabpanel");
+    panels[key].setAttribute("aria-labelledby", own.id);
+    tabs.append(own);
+  });
+  tabs.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const other = tabs.querySelector('[aria-selected="false"]');
+    show(other.id.slice(4));
+    other.focus();
+  });
+  show(tab);
+
+  const body = el("div", "stop-body");
+  body.append(title, tabs, quick, more);
+  sign.replaceChildren(band, body);
+
+  if (ride) {
+    const at = ride.indexOf(project);
+    const nav = el("div", "stop-nav");
+    const back = button("button", "Back", () => openStop(ride[at - 1], ride));
+    const next = button("button yellow", "Next stop", () => openStop(ride[at + 1], ride));
+    back.disabled = at === 0;
+    next.disabled = at === ride.length - 1;
+    nav.append(back, next);
+    sign.append(nav);
+    if (sign.open && !next.disabled) next.focus();
+  }
+  if (!sign.open) sign.showModal();
+  sign.scrollTop = 0;
+}
+
+// A click outside the sign closes it.
+sign.addEventListener("click", (event) => {
+  if (event.target === sign) sign.close();
+});
 
 /* ---------- Sky ---------- */
 

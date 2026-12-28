@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aryan Khanna: cybersecurity student at Purdue University. Security projects and contact details.">
-  <title>Aryan Khanna | Security</title>
+  <meta name="description" content="Purdue cybersecurity senior, former intern at Comcast and Verizon. Projects in network security, security testing, cloud and code.">
+  <!-- The next lines fill the preview card when the link is shared, for example on LinkedIn. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akhanna17.github.io/personal-website/">
+  <meta property="og:title" content="Aryan Khanna | Cybersecurity">
+  <meta property="og:description" content="Purdue senior, former intern at Comcast and Verizon. Looking for entry-level cybersecurity roles.">
+  <title>Aryan Khanna | Cybersecurity</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
@@ -16,7 +21,7 @@
   <header class="nav-wrap">
     <nav class="nav" aria-label="Main">
       <a class="brand" href="#top" aria-label="Aryan Khanna, home">AK</a>
-      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#school">School</a>
       <a href="#contact">Contact</a>
@@ -28,9 +33,10 @@
 
     <section id="top" class="hero">
       <h1>Aryan Khanna</h1>
-      <p>Cybersecurity student at Purdue University. Looking for internships and entry-level roles.</p>
+      <p>Purdue senior graduating in May 2027, looking for entry-level cybersecurity roles.</p>
       <div class="actions">
-        <a class="button yellow" href="map.html">Ride my map</a>
+        <a class="button yellow" href="#projects">See my projects</a>
+        <a class="button" href="https://www.linkedin.com/in/aryankhanna17">LinkedIn</a>
         <a class="button" href="https://github.com/akhanna17">GitHub</a>
         <a class="button" href="mailto:aryan17344@gmail.com">Email</a>
       </div>
@@ -38,48 +44,103 @@
 
     <section id="about" class="glass">
       <h2>About</h2>
-      <div class="about">
+      <p class="lead">I'm a Purdue senior who likes breaking into systems and then fixing them.</p>
+      <p class="hint">I like to stay curious, and outside of cyber I'm usually hanging out with friends.</p>
+      <dl class="skills">
         <div>
-          <p class="lead">I build networks, test them for weak spots, and then fix what I find.</p>
-          <p>
-            I'm a cybersecurity student at Purdue University. I'm still working out which area of security I want to
-            focus on. So far I have locked down networks, tested practice systems, and made my own tools like Argus, a
-            security dashboard for Mac.
-          </p>
-        </div>
-        <dl class="skills">
-          <dt>Languages</dt>
-          <dd>Python, Bash, SQL, C, Java, JavaScript, HTML, CSS</dd>
           <dt>Security</dt>
-          <dd>Security testing, digital forensics, Linux hardening, email and web protection, cloud security</dd>
-          <dt>Tools</dt>
-          <dd>Nmap, Kali Linux, Metasploit, pfSense, Active Directory, VMware, AWS, Azure, Docker, Git</dd>
-        </dl>
-      </div>
+          <dd>Nmap, Kali Linux, Metasploit, Snyk, Linux hardening, digital forensics</dd>
+        </div>
+        <div>
+          <dt>Sign-in and cloud</dt>
+          <dd>Single sign-on (OIDC), LDAP, HashiCorp Vault, AWS, Azure, Oracle Cloud</dd>
+        </div>
+        <div>
+          <dt>Networks and systems</dt>
+          <dd>Cisco, pfSense, Active Directory, Windows Server, Linux, VMware</dd>
+        </div>
+        <div>
+          <dt>Code</dt>
+          <dd>Python, Django, Flask, Bash, SQL, JavaScript, C, Java, Docker, Git</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="experience" class="glass">
+      <h2>Experience</h2>
+      <p>Two summer internships, newest first.</p>
+      <ol class="jobs">
+        <li class="job">
+          <div class="job-head">
+            <p class="company"><img src="assets/comcast.svg" alt="Comcast" width="114" height="46"></p>
+            <h3>Network Automation Intern</h3>
+            <p>Mount Laurel, NJ<br>June to August 2026</p>
+          </div>
+          <div class="job-stats">
+            <p class="stat"><strong>3+ teams</strong> share the tool I built</p>
+            <p class="stat"><strong>Company-wide</strong> growth backed by senior leaders</p>
+          </div>
+          <div class="job-work">
+            <h4>What I built</h4>
+            <ul class="points">
+              <li>A shared library, built from the ground up, where teams save, search and reuse their AI prompts.</li>
+              <li>Single sign-on, access levels for each kind of user, and safe storage for passwords and keys.</li>
+              <li>Security checks with Snyk to catch and fix weak spots before release.</li>
+            </ul>
+            <ul class="chips"><li>Django</li><li>MySQL</li><li>Microsoft OIDC</li><li>LDAP</li><li>HashiCorp Vault</li><li>Snyk</li><li>Docker</li></ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="job-head">
+            <p class="company"><img src="assets/verizon.svg" alt="Verizon" width="116" height="26"></p>
+            <h3>Security Engineering Intern</h3>
+            <p>Branchburg, NJ<br>June to August 2025</p>
+          </div>
+          <div class="job-stats">
+            <p class="stat"><strong>1 click</strong> to set up a practice network, instead of many steps by hand</p>
+            <p class="stat"><strong>10+ people</strong> on engineering and analyst teams save setup time</p>
+          </div>
+          <div class="job-work">
+            <h4>What I built</h4>
+            <ul class="points">
+              <li>A dashboard that launches practice networks for security teams.</li>
+              <li>Realistic attack scenarios inside emulated routers, so teams can practice and detect more threats.</li>
+              <li>Network emulation that was tested across several virtual environments.</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>Flask</li><li>Network emulation</li><li>Threat detection</li></ul>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section id="projects" class="glass">
       <h2>Projects</h2>
-      <p>My strongest work. The practice companies and targets were set up for class.</p>
+      <p>My strongest work. Practice companies and targets were set up for class.</p>
       <div id="featured" class="featured"></div>
 
-      <div class="more-head">
-        <h3>More projects</h3>
-        <div class="pills" id="topics" role="group" aria-label="Choose a topic"></div>
+      <div class="project-links">
+        <a class="button yellow" id="all-link" href="map.html">See the full list</a>
       </div>
-      <div id="more" class="more" aria-live="polite"></div>
-      <a class="button all" id="all-link" href="map.html">See the full list</a>
+      <details class="fold">
+        <summary>More projects</summary>
+        <div class="pills" id="topics" role="group" aria-label="Choose a topic"></div>
+        <div id="more" class="more" aria-live="polite"></div>
+      </details>
     </section>
 
     <section id="school" class="glass">
       <p class="plaque">Purdue University</p>
       <h2>School</h2>
-      <p>Cybersecurity. Pick a year to ride its line.</p>
+      <p>
+        B.S. Cybersecurity and B.S. Network Infrastructure Engineering Technology, with a Certificate of
+        Entrepreneurship and Innovation. Graduating May 2027. GPA 3.6.
+      </p>
+      <p class="hint">Pick a year to ride its line.</p>
       <ol class="school">
-        <li><a href="map.html#freshman"><b>Freshman</b>First programs, first databases and a first web server.</a></li>
-        <li><a href="map.html#sophomore"><b>Sophomore</b>C, Java and SQL, and a company moved onto virtual machines.</a></li>
-        <li><a href="map.html#junior"><b>Junior</b>Attacking, defending and investigating practice systems.</a></li>
-        <li><a href="map.html#senior"><b>Senior, first semester</b>A full secure network, cloud security and AI security.</a></li>
+        <li><a href="map.html#freshman"><b>Freshman</b>First programs and a first web server.</a></li>
+        <li><a href="map.html#sophomore"><b>Sophomore</b>Coding, data and virtual computers.</a></li>
+        <li><a href="map.html#junior"><b>Junior</b>Attack, defend and investigate.</a></li>
+        <li><a href="map.html#senior"><b>Senior, first semester</b>Full networks, cloud and AI.</a></li>
       </ol>
     </section>
 
@@ -88,7 +149,10 @@
         <h2>Contact</h2>
         <p>The fastest way to reach me is email.</p>
       </div>
-      <a class="button yellow" href="mailto:aryan17344@gmail.com">aryan17344@gmail.com</a>
+      <div class="actions">
+        <a class="button yellow" href="mailto:aryan17344@gmail.com">aryan17344@gmail.com</a>
+        <a class="button" href="https://www.linkedin.com/in/aryankhanna17">LinkedIn</a>
+      </div>
     </section>
 
   </main>
