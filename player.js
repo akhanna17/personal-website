@@ -1,16 +1,20 @@
 // Plays the tour in tour.js. "Tour with Timey" plays all of it, and the page moves along.
 // A Listen button next to a section or project plays only that part.
+// "Get technical" plays the longer version of a part, if tour.js has one.
 
 const player = document.getElementById("player");
 const start = document.getElementById("tour-start");
 const play = document.getElementById("player-play");
 const back = document.getElementById("player-back");
 const next = document.getElementById("player-next");
+const deeper = document.getElementById("player-deep");
+const corner = document.getElementById("tour-corner");
 const sound = new Audio();
 let current = 0;
 let wholeStory = true;
+let technical = false;
 
-const file = (n) => "assets/tour/" + String(n + 1).padStart(2, "0") + ".mp3";
+const file = (n) => "assets/tour/" + String(n + 1).padStart(2, "0") + (technical ? "-technical" : "") + ".mp3";
 
 // A project on this page, or a whole section.
 function place(show) {
@@ -24,7 +28,7 @@ function light(target) {
 }
 
 function showProgress(done) {
-  const all = wholeStory ? (current + done) / TOUR.length : done;
+  const all = wholeStory && !technical ? (current + done) / TOUR.length : done;
   document.getElementById("player-done").style.width = all * 100 + "%";
 }
 
@@ -37,18 +41,21 @@ function begin() {
   });
 }
 
-function goTo(n, stayPut) {
+function goTo(n, stayPut, goDeep) {
   current = n;
+  technical = Boolean(goDeep);
   player.hidden = false;
   document.body.classList.add("touring");
   // One part on its own needs no part number, Back or Next.
   player.classList.toggle("single", !wholeStory);
-  document.getElementById("player-count").textContent = wholeStory ? "Part " + (n + 1) + " of " + TOUR.length : "";
+  document.getElementById("player-count").textContent = technical ? "The technical version" : wholeStory ? "Part " + (n + 1) + " of " + TOUR.length : "";
   document.getElementById("player-title").textContent = TOUR[n].title;
   showProgress(0);
   const words = document.getElementById("player-words");
-  words.replaceChildren(...TOUR[n].words.map((w) => el("p", "", w)));
+  words.replaceChildren(...(technical ? TOUR[n].technical : TOUR[n].words).map((w) => el("p", "", w)));
   words.scrollTop = 0;
+  deeper.hidden = !TOUR[n].technical;
+  deeper.textContent = technical ? "Back to the simple version" : "Get technical";
   back.disabled = n === 0;
   next.disabled = n === TOUR.length - 1;
 
@@ -97,19 +104,28 @@ function stop() {
   document.body.classList.remove("touring");
   light(null);
   showState();
-  (wholeStory ? start : document.querySelector('.listen[data-part="' + current + '"]')).focus({ preventScroll: true });
+  (wholeStory ? (corner.hidden ? start : corner) : document.querySelector('.listen[data-part="' + current + '"]')).focus({ preventScroll: true });
 }
 
-start.addEventListener("click", () => {
+function startTour() {
   wholeStory = true;
+  // Once someone has found Timey, the button can stop asking for attention.
+  document.body.classList.add("met-timey");
   goTo(0);
   play.focus({ preventScroll: true });
-});
+}
+
+start.addEventListener("click", startTour);
+corner.addEventListener("click", startTour);
+new IntersectionObserver(([seen]) => {
+  corner.hidden = seen.isIntersecting;
+}).observe(start);
 play.addEventListener("click", () => {
-  if (sound.ended) goTo(wholeStory ? 0 : current, !wholeStory);
+  if (sound.ended) goTo(wholeStory ? 0 : current, !wholeStory, technical);
   else if (sound.paused) begin();
   else sound.pause();
 });
+deeper.addEventListener("click", () => goTo(current, true, !technical));
 back.addEventListener("click", () => goTo(current - 1));
 next.addEventListener("click", () => goTo(current + 1));
 document.getElementById("player-close").addEventListener("click", stop);

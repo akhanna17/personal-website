@@ -15,11 +15,22 @@
 /* Change the main colors here. */
 :root {
   --blue: #153a86;
+  --blue-hover: #0f2c69;
+  --accent: #153a86;
+  --card: #fff;
   --ink: #14264d;
   --soft-ink: #4a5a7c;
   --silver: #f3f5f8;
   --tint: #e6ecf6;
   --line: #ccd6e8;
+
+  --dial: #8ea5d0;
+  --glow: rgba(21, 58, 133, 0.6);
+
+  /* The "Available for work" badge */
+  --open-line: #a9dcbf;
+  --open-back: #eefaf2;
+  --open-text: #125c35;
 
   /* One shade of blue per school year, from light to dark */
   --freshman: #92b1e6;
@@ -28,6 +39,25 @@
   --senior: #153a86;
 
   --display: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+/* Dark mode. theme.js switches it on. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --blue: #2a55b0;
+  --blue-hover: #3563c6;
+  --accent: #9dbbf7;
+  --card: #131f3a;
+  --ink: #e8eefb;
+  --soft-ink: #aebcd9;
+  --silver: #0b1428;
+  --tint: #203054;
+  --line: #34476f;
+  --dial: #4a629a;
+  --glow: rgba(120, 160, 245, 0.6);
+  --open-line: #24704a;
+  --open-back: #0f2b20;
+  --open-text: #9be3bb;
 }
 
 *,
@@ -117,17 +147,17 @@ a {
 
 .dial-line {
   fill: none;
-  stroke: #8ea5d0;
+  stroke: var(--dial);
   stroke-width: 1.2;
 }
 
 .dial-hour {
-  stroke: var(--blue);
+  stroke: var(--accent);
   stroke-width: 5;
 }
 
 .dial-dot {
-  fill: var(--blue);
+  fill: var(--accent);
   stroke: var(--silver);
   stroke-width: 5;
   animation: sweep 60s linear infinite;
@@ -185,6 +215,34 @@ a {
   color: var(--blue);
 }
 
+/* Light or dark */
+.theme {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.theme:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.theme svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
 /* ---------- Page ---------- */
 
 main {
@@ -210,7 +268,7 @@ main {
 
 .hero h1 {
   max-width: 7ch;
-  color: var(--blue);
+  color: var(--accent);
   font-size: clamp(3.2rem, 9.5vw, 6.4rem);
   font-weight: 700;
   line-height: 0.95;
@@ -224,10 +282,10 @@ main {
   gap: 10px;
   margin: 0 0 20px;
   padding: 6px 16px 6px 13px;
-  border: 1px solid #a9dcbf;
+  border: 1px solid var(--open-line);
   border-radius: 99px;
-  background: #eefaf2;
-  color: #125c35;
+  background: var(--open-back);
+  color: var(--open-text);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -257,6 +315,80 @@ main {
   max-width: 24rem;
 }
 
+/* The Timey button glows until someone presses it. */
+.tour-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 10px 28px 10px 12px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--blue);
+  color: #fff;
+  font: 0.95rem/1.35 "Instrument Sans", system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  animation: glow 1.8s ease-out infinite;
+}
+
+.tour-button strong {
+  display: block;
+  font: 600 1.3rem/1.2 var(--display);
+}
+
+.tour-button:hover,
+.tour-corner:hover {
+  background: var(--blue-hover);
+}
+
+.tour-button .timey,
+.tour-corner .timey {
+  animation: wave 3.6s ease-in-out infinite;
+}
+
+/* A small copy in the corner for the rest of the page */
+.tour-corner {
+  position: fixed;
+  z-index: 5;
+  right: 16px;
+  bottom: 16px;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  line-height: 0;
+  cursor: pointer;
+  animation: glow 1.8s ease-out infinite;
+}
+
+.tour-corner[hidden],
+.touring .tour-corner {
+  display: none;
+}
+
+.met-timey .tour-button,
+.met-timey .tour-corner,
+.met-timey .tour-button .timey,
+.met-timey .tour-corner .timey {
+  animation: none;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 0 0 var(--glow); }
+  75%, to { box-shadow: 0 0 0 18px transparent; }
+}
+
+@keyframes wave {
+  0%, 70%, to { transform: none; }
+  76%, 88% { transform: rotate(-14deg); }
+  82%, 94% { transform: rotate(14deg); }
+}
+
+.hidden-art {
+  position: absolute;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -268,10 +400,10 @@ main {
 .button {
   display: inline-block;
   padding: 10px 20px;
-  border: 1.5px solid var(--blue);
+  border: 1.5px solid var(--accent);
   border-radius: 99px;
-  background: #fff;
-  color: var(--blue);
+  background: var(--card);
+  color: var(--accent);
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -298,14 +430,14 @@ button.button {
 }
 
 .button.main:hover {
-  background: #0f2c69;
+  background: var(--blue-hover);
 }
 
 .panel {
   padding: 40px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fff;
+  background: var(--card);
 }
 
 /* The small Listen buttons */
@@ -330,10 +462,10 @@ button.button {
   align-items: center;
   gap: 7px;
   padding: 5px 13px 5px 11px;
-  border: 1.5px solid var(--blue);
+  border: 1.5px solid var(--accent);
   border-radius: 99px;
-  background: #fff;
-  color: var(--blue);
+  background: var(--card);
+  color: var(--accent);
   font: 500 0.88rem/1.4 "Instrument Sans", system-ui, sans-serif;
   cursor: pointer;
 }
@@ -388,11 +520,11 @@ button.button {
   stroke-linecap: round;
 }
 
-.timey circle {
+#timey-face circle {
   fill: #fff;
 }
 
-.timey .timey-eye {
+#timey-face .timey-eye {
   fill: var(--blue);
 }
 
@@ -424,11 +556,10 @@ button.button {
 }
 
 /* The free ElevenLabs plan asks for this credit. */
-.credit {
-  display: inline-block;
-  padding: 4px 0;
-  color: #fff;
-  font-size: 0.88rem;
+.player-top .credit {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  opacity: 0.85;
 }
 
 .player .close {
@@ -481,6 +612,15 @@ button.button {
   background: rgba(255, 255, 255, 0.16);
 }
 
+#player-deep {
+  width: 100%;
+  margin-top: 8px;
+}
+
+#player-deep[hidden] {
+  display: none;
+}
+
 .player .fold {
   margin-top: 10px;
 }
@@ -508,8 +648,8 @@ button.button {
 }
 
 .panel.now {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 2px var(--blue);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .card.now {
@@ -581,7 +721,7 @@ button.button {
   top: 56px;
   bottom: -56px;
   width: 2px;
-  background: var(--blue);
+  background: var(--accent);
 }
 
 .job:last-child::before {
@@ -593,9 +733,9 @@ button.button {
   top: 46px;
   width: 20px;
   height: 20px;
-  border: 3px solid var(--blue);
+  border: 3px solid var(--accent);
   border-radius: 50%;
-  background: #fff;
+  background: var(--card);
 }
 
 .company {
@@ -607,6 +747,14 @@ button.button {
 
 .company svg {
   display: block;
+}
+
+/* The logos keep their own colors, so they sit on white in dark mode. */
+[data-theme="dark"] .company svg {
+  box-sizing: content-box;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #fff;
 }
 
 .job h3 {
@@ -689,14 +837,14 @@ button.button {
   right: 12px;
   width: 9px;
   height: 9px;
-  border: solid var(--blue);
+  border: solid var(--accent);
   border-width: 2px 2px 0 0;
   transform: translateY(-50%) rotate(45deg);
   transition: right 0.2s;
 }
 
 .card:hover .open {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .card:hover .open::after {
@@ -704,7 +852,7 @@ button.button {
 }
 
 .label {
-  color: var(--blue);
+  color: var(--accent);
   font-size: 0.88rem;
   font-weight: 600;
 }
@@ -751,7 +899,7 @@ button.button {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.022em;
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .chips {
@@ -944,10 +1092,10 @@ button.button {
   position: absolute;
   min-width: 100px;
   padding: 10px 14px;
-  border: 2px solid var(--blue);
+  border: 2px solid var(--accent);
   border-radius: 99px;
-  background: #fff;
-  color: var(--blue);
+  background: var(--card);
+  color: var(--accent);
   font: inherit;
   font-weight: 600;
   line-height: 1.2;
@@ -985,9 +1133,9 @@ button.button {
   bottom: 50%;
   width: 10px;
   height: 17%;
-  border: 2px solid #fff;
+  border: 2px solid var(--card);
   border-radius: 6px;
-  background: var(--blue);
+  background: var(--accent);
   transform: translateX(-50%);
 }
 
@@ -995,10 +1143,10 @@ button.button {
   top: 50%;
   width: 34px;
   height: 34px;
-  border: 7px solid var(--blue);
+  border: 7px solid var(--accent);
   border-radius: 50%;
-  outline: 2px solid #fff;
-  background: #fff;
+  outline: 2px solid var(--card);
+  background: var(--card);
   transform: translate(-50%, -50%);
 }
 
@@ -1025,7 +1173,7 @@ button.button {
 }
 
 .names button:hover {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .names button::after {
@@ -1035,7 +1183,7 @@ button.button {
   right: 8px;
   width: 8px;
   height: 8px;
-  border: solid var(--blue);
+  border: solid var(--accent);
   border-width: 2px 2px 0 0;
   transform: translateY(-50%) rotate(45deg);
 }
@@ -1073,7 +1221,7 @@ button.button {
   padding: 0;
   border: 0;
   border-radius: 24px;
-  background: #fff;
+  background: var(--card);
   color: var(--ink);
   box-shadow: 0 24px 70px rgba(5, 18, 48, 0.45);
 }
@@ -1183,7 +1331,8 @@ button.button {
   }
 
   /* Fewer links, so the rest are easier to read and tap */
-  .nav a[href$="#school"] {
+  .nav a[href$="#school"],
+  .nav a[href$="#top"] {
     display: none;
   }
 
@@ -1270,6 +1419,11 @@ button.button {
   .nav .cta {
     padding-inline: 8px;
   }
+
+  .theme {
+    width: 40px;
+    margin-left: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1284,6 +1438,10 @@ button.button {
 
   .dial-dot,
   .available::before,
+  .tour-button,
+  .tour-corner,
+  .tour-button .timey,
+  .tour-corner .timey,
   .talking .timey {
     animation: none;
   }

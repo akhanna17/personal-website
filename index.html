@@ -10,10 +10,23 @@
   <meta property="og:title" content="Aryan Khanna | Cybersecurity">
   <meta property="og:description" content="Purdue senior, former intern at Comcast and Verizon. Looking for entry-level cybersecurity roles.">
   <title>Aryan Khanna | Cybersecurity</title>
+  <!-- This runs first, so the page never flashes the wrong colors. -->
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
   <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- Timey's face. It is drawn once here and used in the buttons and the player. -->
+  <svg width="0" height="0" class="hidden-art" aria-hidden="true">
+    <symbol id="timey-face" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="22" />
+      <path class="timey-mark" d="M24 5v4M24 39v4M5 24h4M39 24h4" />
+      <circle class="timey-eye" cx="17.5" cy="21" r="2.6" />
+      <circle class="timey-eye" cx="30.5" cy="21" r="2.6" />
+      <path class="timey-smile" d="M16.5 28.5c3.5 5 11.5 5 15 0" />
+    </symbol>
+  </svg>
 
 
   <header class="nav-wrap">
@@ -24,6 +37,7 @@
       <a href="#school">School</a>
       <a href="#contact">Contact</a>
       <a class="cta" href="timeline.html">Timeline</a>
+      <button id="theme" class="theme" type="button" aria-label="Dark mode" aria-pressed="false"></button>
     </nav>
   </header>
 
@@ -36,8 +50,11 @@
       <p class="available">Available for work</p>
       <h1>Aryan Khanna</h1>
       <p>Purdue senior graduating in May 2027. Actively applying for entry-level cybersecurity jobs.</p>
+      <button id="tour-start" class="tour-button" type="button">
+        <svg class="timey" width="44" height="44" aria-hidden="true"><use href="#timey-face" /></svg>
+        <span><strong>Tour with Timey</strong>My talking assistant. 2.5 minutes.</span>
+      </button>
       <div class="actions">
-        <button id="tour-start" class="button main" type="button">Tour with Timey</button>
         <a class="button" href="#projects">See my projects</a>
         <a class="button" href="https://www.linkedin.com/in/aryankhanna17">LinkedIn</a>
         <a class="button" href="https://github.com/akhanna17">GitHub</a>
@@ -154,17 +171,16 @@
 
   </main>
 
+  <!-- This shows in the corner once the big button is out of view. -->
+  <button id="tour-corner" class="tour-corner" type="button" aria-label="Tour with Timey" hidden>
+    <svg class="timey" width="52" height="52" aria-hidden="true"><use href="#timey-face" /></svg>
+  </button>
+
   <!-- player.js runs this. The words and the order are in tour.js. -->
   <section id="player" class="player" aria-label="Tour with Timey" hidden>
     <div class="player-top">
-      <svg class="timey" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
-        <circle cx="24" cy="24" r="22" />
-        <path class="timey-mark" d="M24 5v4M24 39v4M5 24h4M39 24h4" />
-        <circle class="timey-eye" cx="17.5" cy="21" r="2.6" />
-        <circle class="timey-eye" cx="30.5" cy="21" r="2.6" />
-        <path class="timey-smile" d="M16.5 28.5c3.5 5 11.5 5 15 0" />
-      </svg>
-      <p><span id="player-count"></span><strong id="player-title" aria-live="polite"></strong><a class="credit" href="https://elevenlabs.io">Voice by elevenlabs.io</a></p>
+      <svg class="timey" width="48" height="48" aria-hidden="true"><use href="#timey-face" /></svg>
+      <p><span id="player-count"></span><strong id="player-title" aria-live="polite"></strong><span class="credit">Voice: 11.ai</span></p>
       <button id="player-close" class="close" type="button" aria-label="Stop and close">&times;</button>
     </div>
     <div class="player-bar" aria-hidden="true"><span id="player-done"></span></div>
@@ -173,6 +189,7 @@
       <button id="player-play" class="button main" type="button">Pause</button>
       <button id="player-next" class="button" type="button">Next</button>
     </div>
+    <button id="player-deep" class="button" type="button">Get technical</button>
     <details class="fold">
       <summary>Read along</summary>
       <div id="player-words" tabindex="0" role="region" aria-label="The words"></div>
