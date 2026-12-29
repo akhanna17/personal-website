@@ -176,8 +176,11 @@ a {
   color: var(--blue);
 }
 
-.nav .cta,
-.nav .cta:hover {
+.nav .cta {
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+
+.nav .cta[aria-current] {
   background: #fff;
   color: var(--blue);
 }
@@ -214,11 +217,44 @@ main {
   letter-spacing: -0.022em;
 }
 
+/* The green light means open to work. */
+.hero .available {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 6px 16px 6px 13px;
+  border: 1px solid #a9dcbf;
+  border-radius: 99px;
+  background: #eefaf2;
+  color: #125c35;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.available::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #1fa85a;
+  animation: online 2s ease-out infinite;
+}
+
+@keyframes online {
+  from { box-shadow: 0 0 0 0 rgba(31, 168, 90, 0.55); }
+  70%, to { box-shadow: 0 0 0 9px rgba(31, 168, 90, 0); }
+}
+
 .hero p {
   max-width: 25rem;
   margin: 20px auto 0;
   font-size: 1.15rem;
   text-wrap: balance;
+}
+
+.hero .actions {
+  max-width: 24rem;
 }
 
 .actions {
@@ -238,7 +274,18 @@ main {
   color: var(--blue);
   font-weight: 500;
   text-decoration: none;
+  cursor: pointer;
   transition: background 0.2s;
+}
+
+button.button {
+  font: inherit;
+  font-weight: 500;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .button:hover {
@@ -259,6 +306,215 @@ main {
   border: 1px solid var(--line);
   border-radius: 20px;
   background: #fff;
+}
+
+/* The small Listen buttons */
+.listen-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.listen-line + h3 {
+  margin-top: 6px;
+}
+
+.listen-line + p {
+  margin-top: 8px;
+}
+
+.listen {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px 5px 11px;
+  border: 1.5px solid var(--blue);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--blue);
+  font: 500 0.88rem/1.4 "Instrument Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.listen::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  clip-path: polygon(0 32%, 26% 32%, 62% 4%, 62% 96%, 26% 68%, 0 68%, 0 32%, 78% 24%, 90% 18%, 100% 50%, 90% 82%, 78% 76%, 86% 50%, 78% 24%);
+}
+
+.listen:hover {
+  background: var(--tint);
+}
+
+.listen.on {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* The talking tour: a small player at the bottom of the screen */
+.player {
+  position: fixed;
+  z-index: 6;
+  right: 16px;
+  bottom: 16px;
+  width: min(380px, calc(100vw - 32px));
+  padding: 14px 18px 18px;
+  border-radius: 20px;
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 12px 40px rgba(5, 18, 48, 0.35);
+}
+
+.player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.player-top p {
+  flex: 1;
+}
+
+/* Timey rocks a little while talking. */
+.timey {
+  flex: none;
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.timey circle {
+  fill: #fff;
+}
+
+.timey .timey-eye {
+  fill: var(--blue);
+}
+
+.timey-mark,
+.timey-smile {
+  stroke: var(--blue);
+}
+
+.talking .timey {
+  animation: rock 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes rock {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+
+.player-top span,
+.player-top strong {
+  display: block;
+}
+
+.player-top span {
+  font-size: 0.88rem;
+}
+
+.player-top strong {
+  font: 600 1.2rem/1.25 var(--display);
+}
+
+/* The free ElevenLabs plan asks for this credit. */
+.credit {
+  display: inline-block;
+  padding: 4px 0;
+  color: #fff;
+  font-size: 0.88rem;
+}
+
+.player .close {
+  flex: none;
+  margin: 0 -8px 0 0;
+}
+
+.player-bar {
+  height: 5px;
+  margin: 12px 0 14px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.player-bar span {
+  display: block;
+  height: 100%;
+  background: #fff;
+}
+
+.player-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 8px;
+}
+
+.single .player-buttons {
+  grid-template-columns: 1fr;
+}
+
+.single #player-back,
+.single #player-next {
+  display: none;
+}
+
+.player .button {
+  padding: 10px 8px;
+  border-color: #fff;
+  background: none;
+  color: #fff;
+}
+
+.player .button.main {
+  background: #fff;
+  color: var(--blue);
+}
+
+.player .button:not(:disabled):not(.main):hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.player .fold {
+  margin-top: 10px;
+}
+
+.player .fold summary {
+  padding: 8px 0;
+  background: none;
+  color: #fff;
+}
+
+.player .fold[open] summary {
+  margin-bottom: 4px;
+}
+
+#player-words {
+  display: grid;
+  gap: 10px;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+
+/* Room to scroll the end of the page above the player */
+.touring .footer {
+  margin-bottom: 220px;
+}
+
+.panel.now {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+.card.now {
+  box-shadow: -18px 0 0 var(--tint);
+  background: var(--tint);
 }
 
 /* About */
@@ -1026,7 +1282,9 @@ main {
     transition: none;
   }
 
-  .dial-dot {
+  .dial-dot,
+  .available::before,
+  .talking .timey {
     animation: none;
   }
 }

@@ -32,10 +32,13 @@
     <section id="top" class="hero">
       <!-- site.js draws the thin watch dial behind the name. -->
       <div class="dial" id="dial" aria-hidden="true"></div>
+      <!-- Got a job? Delete the next line. -->
+      <p class="available">Available for work</p>
       <h1>Aryan Khanna</h1>
-      <p>Purdue senior graduating in May 2027, looking for entry-level cybersecurity roles.</p>
+      <p>Purdue senior graduating in May 2027. Actively applying for entry-level cybersecurity jobs.</p>
       <div class="actions">
-        <a class="button main" href="#projects">See my projects</a>
+        <button id="tour-start" class="button main" type="button">Tour with Timey</button>
+        <a class="button" href="#projects">See my projects</a>
         <a class="button" href="https://www.linkedin.com/in/aryankhanna17">LinkedIn</a>
         <a class="button" href="https://github.com/akhanna17">GitHub</a>
         <a class="button" href="mailto:aryan17344@gmail.com">Email</a>
@@ -128,10 +131,7 @@
     <section id="school" class="panel">
       <h2>School</h2>
       <p class="school-name">Purdue University</p>
-      <p>
-        B.S. Cybersecurity and B.S. Network Infrastructure Engineering Technology, with a Certificate of
-        Entrepreneurship and Innovation.
-      </p>
+      <p>B.S. Cybersecurity, with a Certificate of Entrepreneurship and Innovation.</p>
       <p class="hint">Pick a year to see what I worked on.</p>
       <ol class="school">
         <li><a href="timeline.html#freshman"><b>Freshman</b>First programs and a first web server.</a></li>
@@ -154,10 +154,37 @@
 
   </main>
 
+  <!-- player.js runs this. The words and the order are in tour.js. -->
+  <section id="player" class="player" aria-label="Tour with Timey" hidden>
+    <div class="player-top">
+      <svg class="timey" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" />
+        <path class="timey-mark" d="M24 5v4M24 39v4M5 24h4M39 24h4" />
+        <circle class="timey-eye" cx="17.5" cy="21" r="2.6" />
+        <circle class="timey-eye" cx="30.5" cy="21" r="2.6" />
+        <path class="timey-smile" d="M16.5 28.5c3.5 5 11.5 5 15 0" />
+      </svg>
+      <p><span id="player-count"></span><strong id="player-title" aria-live="polite"></strong><a class="credit" href="https://elevenlabs.io">Voice by elevenlabs.io</a></p>
+      <button id="player-close" class="close" type="button" aria-label="Stop and close">&times;</button>
+    </div>
+    <div class="player-bar" aria-hidden="true"><span id="player-done"></span></div>
+    <div class="player-buttons">
+      <button id="player-back" class="button" type="button">Back</button>
+      <button id="player-play" class="button main" type="button">Pause</button>
+      <button id="player-next" class="button" type="button">Next</button>
+    </div>
+    <details class="fold">
+      <summary>Read along</summary>
+      <div id="player-words" tabindex="0" role="region" aria-label="The words"></div>
+    </details>
+  </section>
+
   <footer class="footer">&copy; <span id="year"></span> Aryan Khanna</footer>
 
   <script src="projects.js"></script>
   <script src="site.js"></script>
   <script src="home.js"></script>
+  <script src="tour.js"></script>
+  <script src="player.js"></script>
 </body>
 </html>
